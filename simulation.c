@@ -12,6 +12,7 @@ void initialiser_grille(TypeCase grille[NB_LIGNES][NB_COLONNES]){
             }
         }
     }
+    
 }
 
 void apparaitre_dechets(TypeCase grille[NB_LIGNES][NB_COLONNES], int *nb_dechets){
@@ -43,4 +44,32 @@ void apparaitre_centre(TypeCase grille[NB_LIGNES][NB_COLONNES], int *nb_centres)
 
     grille[x][y] = CENTRE;
     (*nb_centres)++;
+}
+
+void deplacer_entite(TypeCase grille[NB_LIGNES][NB_COLONNES], Position *entite, int dx, int dy) {
+    int nx = entite->x + dx;
+    int ny = entite->y + dy;
+
+    if (grille[nx][ny] != OBSTACLE){
+        entite->x = nx;
+        entite->y = ny;
+    }
+
+}
+
+void detecter_dechets(TypeCase grille[NB_LIGNES][NB_COLONNES], int connu[NB_LIGNES][NB_COLONNES],Position entite){
+
+    for (int i = -1; i<2; i++){
+        for (int j = -1; j<2; j++){
+            int nx = entite.x + i;
+            int ny = entite.y + j;
+            if (nx >= 0 && nx < NB_LIGNES && ny >= 0 && ny < NB_COLONNES) {
+                if (grille[nx][ny] == DECHET) {
+                    connu[nx][ny] = 1; 
+                }
+            }
+            
+        }
+    }
+
 }

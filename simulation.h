@@ -21,3 +21,7 @@ void initialiser_grille(TypeCase grille[NB_LIGNES][NB_COLONNES]);
 void apparaitre_dechets(TypeCase grille[NB_LIGNES][NB_COLONNES], int *nb_dechets);
 
 void apparaitre_centre(TypeCase grille[NB_LIGNES][NB_COLONNES], int *nb_centres);
+
+void deplacer_entite(TypeCase grille[NB_LIGNES][NB_COLONNES], Position *entite, int dx, int dy);
+
+void detecter_dechets(TypeCase grille[NB_LIGNES][NB_COLONNES], int connu[NB_LIGNES][NB_COLONNES],Position entite);

@@ -1,21 +1,24 @@
 #include <stdio.h>
 #include <time.h>
 #include <stdlib.h>
+#include <conio.h>
+#include <windows.h>
+
 #include "affichage.h"
 #include "simulation.h"
 
-#define NB_LIGNES    20
-#define NB_COLONNES  40
-#define MAX_DECHETS 10
-#define MAX_CENTRES 2
 
-void debug_afficher(TypeCase grille[NB_LIGNES][NB_COLONNES]) {
+void debug_afficher(TypeCase grille[NB_LIGNES][NB_COLONNES], int connu[NB_LIGNES][NB_COLONNES], Position drone, Position robot) {
     for (int i = 0; i < NB_LIGNES; i++) {
         for (int j = 0; j < NB_COLONNES; j++) {
-            if (grille[i][j] == LIBRE) printf(".");
-            else if (grille[i][j] == OBSTACLE) printf("#");
-            else if (grille[i][j] == CENTRE) printf("C");
-            else if (grille[i][j] == DECHET) printf("d");
+            if (i == drone.x && j == drone.y)      printf("🚁");
+            else if (i == robot.x && j == robot.y) printf("🤖");
+            else if (grille[i][j] == OBSTACLE)     printf("🌲");
+            else if (grille[i][j] == CENTRE)       printf("🏭");
+            else if (grille[i][j] == DECHET && connu[i][j] == 1) printf("🗑️ "); 
+            else if (grille[i][j] == DECHET && connu[i][j] == 0) printf("c"); 
+            else                                   printf("⬜");
+            
         }
         printf("\n");
     }
@@ -24,14 +27,20 @@ void debug_afficher(TypeCase grille[NB_LIGNES][NB_COLONNES]) {
 
 int main(void)
 {
+    SetConsoleOutputCP(CP_UTF8);
     srand(time(NULL));
     TypeCase grille[NB_LIGNES][NB_COLONNES];
+    int connu[NB_LIGNES][NB_COLONNES] = {0};
+    Position drone = {5, 5};
+    Position robot= {10, 10};
     int nb_dechets = 0;
     int nb_centres = 0;
 
+    int continuer = 1;
+    char touche;
+
     // Initialisation
     initialiser_grille(grille);
-    debug_afficher(grille);
 
     // Apparition
     for (int k = 0; k < MAX_DECHETS; k++) {
@@ -41,7 +50,51 @@ int main(void)
     for (int p = 0; p < MAX_CENTRES; p++) {
         apparaitre_centre(grille, &nb_centres);
     }
-    debug_afficher(grille);
+
+    while (continuer) {
+        if (_kbhit()){
+            touche = _getch();
+
+            switch (touche)
+            {
+                case 'z': case 'Z':
+                    deplacer_entite(grille, &drone, -1, 0);
+                    detecter_dechets(grille, connu, drone);
+                    break;
+                case 's': case 'S':
+                    deplacer_entite(grille, &drone, 1, 0);
+                    detecter_dechets(grille, connu, drone);
+                    break;
+                case 'q': case 'Q':
+                    deplacer_entite(grille, &drone, 0, -1);
+                    detecter_dechets(grille, connu, drone);
+                    break;
+                case 'd': case 'D':
+                    deplacer_entite(grille, &drone, 0, 1);
+                    detecter_dechets(grille, connu, drone);
+                    break;
+                case 'i': case 'I':
+                    deplacer_entite(grille, &robot, -1, 0);
+                    break;
+                case 'k': case 'K':
+                    deplacer_entite(grille, &robot, 1, 0);
+                    break;
+                case 'j': case 'J':
+                    deplacer_entite(grille, &robot, 0, -1);
+                    break;
+                case 'l': case 'L':
+                    deplacer_entite(grille, &robot, 0, 1);
+                    break;
+                case 27:
+                    continuer = 0;
+                    break;
+            }
+            debug_afficher(grille, connu, drone, robot);
+        }
+        
+    }
+
+
 
     return 0;
 }
