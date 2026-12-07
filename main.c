@@ -35,6 +35,7 @@ int main(void)
     Position robot= {10, 10};
     int nb_dechets = 0;
     int nb_centres = 0;
+    int nb_obstacles = 0;
 
     int continuer = 1;
     char touche;
@@ -46,9 +47,15 @@ int main(void)
     for (int k = 0; k < MAX_DECHETS; k++) {
         apparaitre_dechets(grille, &nb_dechets);
     }
+
+
     
     for (int p = 0; p < MAX_CENTRES; p++) {
         apparaitre_centre(grille, &nb_centres);
+    }
+
+    for (int u = 0; u < MAX_OBSTACLES; u++){
+        apparaitre_obstacles(grille, &nb_obstacles);
     }
 
     while (continuer) {

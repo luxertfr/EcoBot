@@ -2,6 +2,7 @@
 #define NB_COLONNES 40
 #define MAX_DECHETS 10
 #define MAX_CENTRES 2
+#define MAX_OBSTACLES 10
 
 
 typedef enum {
@@ -21,6 +22,8 @@ void initialiser_grille(TypeCase grille[NB_LIGNES][NB_COLONNES]);
 void apparaitre_dechets(TypeCase grille[NB_LIGNES][NB_COLONNES], int *nb_dechets);
 
 void apparaitre_centre(TypeCase grille[NB_LIGNES][NB_COLONNES], int *nb_centres);
+
+void apparaitre_obstacles(TypeCase grille[NB_LIGNES][NB_COLONNES], int *nb_obstacles);
 
 void deplacer_entite(TypeCase grille[NB_LIGNES][NB_COLONNES], Position *entite, int dx, int dy);
 

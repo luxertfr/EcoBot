@@ -46,6 +46,22 @@ void apparaitre_centre(TypeCase grille[NB_LIGNES][NB_COLONNES], int *nb_centres)
     (*nb_centres)++;
 }
 
+void apparaitre_obstacles(TypeCase grille[NB_LIGNES][NB_COLONNES], int *nb_obstacles){
+    if (*nb_obstacles >= MAX_OBSTACLES){
+        return;
+    }
+
+    int x, y;
+    do {
+        x = rand() % NB_LIGNES;
+        y = rand() % NB_COLONNES;
+    } while (grille[x][y] != LIBRE);
+
+    grille[x][y] = OBSTACLE;
+    (*nb_obstacles)++;
+
+}
+
 void deplacer_entite(TypeCase grille[NB_LIGNES][NB_COLONNES], Position *entite, int dx, int dy) {
     int nx = entite->x + dx;
     int ny = entite->y + dy;
@@ -73,3 +89,4 @@ void detecter_dechets(TypeCase grille[NB_LIGNES][NB_COLONNES], int connu[NB_LIGN
     }
 
 }
+
