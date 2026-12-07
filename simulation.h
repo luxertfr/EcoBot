@@ -1,6 +1,8 @@
 #define NB_LIGNES 20
 #define NB_COLONNES 40
 #define MAX_DECHETS 10
+#define MAX_CENTRES 2
+
 
 typedef enum {
     LIBRE,
@@ -16,4 +18,6 @@ typedef struct {
 
 void initialiser_grille(TypeCase grille[NB_LIGNES][NB_COLONNES]);
 
-void apparaitre_dechet(TypeCase grille[NB_LIGNES][NB_COLONNES], int *nb_dechets);
+void apparaitre_dechets(TypeCase grille[NB_LIGNES][NB_COLONNES], int *nb_dechets);
+
+void apparaitre_centre(TypeCase grille[NB_LIGNES][NB_COLONNES], int *nb_centres);

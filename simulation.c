@@ -15,5 +15,32 @@ void initialiser_grille(TypeCase grille[NB_LIGNES][NB_COLONNES]){
 }
 
 void apparaitre_dechets(TypeCase grille[NB_LIGNES][NB_COLONNES], int *nb_dechets){
-    
+    if (*nb_dechets >= MAX_DECHETS){
+        return;
+    }
+
+    int x, y;
+    do {
+        x = rand() % NB_LIGNES;
+        y = rand() % NB_COLONNES;
+    } while (grille[x][y] != LIBRE);
+
+    grille[x][y] = DECHET;
+    (*nb_dechets)++;
+
+}
+
+void apparaitre_centre(TypeCase grille[NB_LIGNES][NB_COLONNES], int *nb_centres){
+    if (*nb_centres >= MAX_CENTRES){
+        return;
+    }
+
+    int x, y;
+    do {
+        x = rand() % NB_LIGNES;
+        y = rand() % NB_COLONNES;
+    } while (grille[x][y] != LIBRE);
+
+    grille[x][y] = CENTRE;
+    (*nb_centres)++;
 }
