@@ -3,6 +3,7 @@
 #define MAX_DECHETS 10
 #define MAX_CENTRES 2
 #define MAX_OBSTACLES 10
+#define CAPACITE_MAX 3
 
 
 typedef enum {
@@ -28,3 +29,7 @@ void apparaitre_obstacles(TypeCase grille[NB_LIGNES][NB_COLONNES], int *nb_obsta
 void deplacer_entite(TypeCase grille[NB_LIGNES][NB_COLONNES], Position *entite, int dx, int dy);
 
 void detecter_dechets(TypeCase grille[NB_LIGNES][NB_COLONNES], int connu[NB_LIGNES][NB_COLONNES],Position entite);
+
+void recuperer_dechets(TypeCase grille[NB_LIGNES][NB_COLONNES], int connu[NB_LIGNES][NB_COLONNES], int *robot_dechets, Position entite);
+
+void deposer_dechets(TypeCase grille[NB_LIGNES][NB_COLONNES], int connu[NB_LIGNES][NB_COLONNES], int *nb_collectes, int *robot_dechets, Position entite);

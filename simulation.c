@@ -25,7 +25,7 @@ void apparaitre_dechets(TypeCase grille[NB_LIGNES][NB_COLONNES], int *nb_dechets
         x = rand() % NB_LIGNES;
         y = rand() % NB_COLONNES;
     } while (grille[x][y] != LIBRE);
-
+    
     grille[x][y] = DECHET;
     (*nb_dechets)++;
 
@@ -65,10 +65,11 @@ void apparaitre_obstacles(TypeCase grille[NB_LIGNES][NB_COLONNES], int *nb_obsta
 void deplacer_entite(TypeCase grille[NB_LIGNES][NB_COLONNES], Position *entite, int dx, int dy) {
     int nx = entite->x + dx;
     int ny = entite->y + dy;
-
-    if (grille[nx][ny] != OBSTACLE){
-        entite->x = nx;
-        entite->y = ny;
+    if (nx >= 0 && nx < NB_LIGNES && ny >= 0 && ny < NB_COLONNES) {
+        if (grille[nx][ny] != OBSTACLE){
+            entite->x = nx;
+            entite->y = ny;
+        }
     }
 
 }
@@ -90,3 +91,17 @@ void detecter_dechets(TypeCase grille[NB_LIGNES][NB_COLONNES], int connu[NB_LIGN
 
 }
 
+void recuperer_dechets(TypeCase grille[NB_LIGNES][NB_COLONNES], int connu[NB_LIGNES][NB_COLONNES], int *robot_dechets, Position entite){
+    if((grille[entite.x][entite.y] == DECHET) && (*robot_dechets < CAPACITE_MAX)){
+        *robot_dechets += 1;
+        grille[entite.x][entite.y] = LIBRE;
+        connu[entite.x][entite.y] = 0;
+    }
+}
+
+void deposer_dechets(TypeCase grille[NB_LIGNES][NB_COLONNES], int connu[NB_LIGNES][NB_COLONNES], int *nb_collectes, int *robot_dechets, Position entite){
+    if(grille[entite.x][entite.y] == CENTRE && *robot_dechets > 0){
+        *nb_collectes += *robot_dechets;
+        *robot_dechets = 0;
+    }
+}
