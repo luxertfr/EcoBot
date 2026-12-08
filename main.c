@@ -7,25 +7,6 @@
 #include "affichage.h"
 #include "simulation.h"
 
-
-void debug_afficher(TypeCase grille[NB_LIGNES][NB_COLONNES], int connu[NB_LIGNES][NB_COLONNES], Position drone, Position robot, int nb_collectes, int dechet_robot) {
-    for (int i = 0; i < NB_LIGNES; i++) {
-        for (int j = 0; j < NB_COLONNES; j++) {
-            if (i == drone.x && j == drone.y)      printf("🚁");
-            else if (i == robot.x && j == robot.y) printf("🤖");
-            else if (grille[i][j] == OBSTACLE)     printf("🌲");
-            else if (grille[i][j] == CENTRE)       printf("🏭");
-            else if (grille[i][j] == DECHET && connu[i][j] == 1) printf("🗑️ "); 
-            else if (grille[i][j] == DECHET && connu[i][j] == 0) printf("c"); 
-            else                                   printf("⬜");
-            
-        }
-        printf("\n");
-    }
-    printf("%d et %d", nb_collectes, dechet_robot);
-    printf("----------------------------------------\n");
-}
-
 int main(void)
 {
     SetConsoleOutputCP(CP_UTF8);
