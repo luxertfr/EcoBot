@@ -50,6 +50,7 @@ int main(void)
 
     // Initialisation
     initialiser_grille(grille);
+    init_console();
 
     // Apparition
     for (int k = 0; k < MAX_DECHETS; k++) {
@@ -90,34 +91,34 @@ int main(void)
                     break;
                 case 'i': case 'I':
                     deplacer_entite(grille, &robot, -1, 0);
-                    recuperer_dechets(grille, connu, &dechet_robot, robot);
+                    recuperer_dechets(grille, connu, &nb_dechets, &dechet_robot, robot);
                     deposer_dechets(grille, connu, &nb_collectes, &dechet_robot, robot);
                     break;
                 case 'k': case 'K':
                     deplacer_entite(grille, &robot, 1, 0);
-                    recuperer_dechets(grille, connu, &dechet_robot, robot);
+                    recuperer_dechets(grille, connu, &nb_dechets, &dechet_robot, robot);
                     deposer_dechets(grille, connu, &nb_collectes, &dechet_robot, robot);
                     break;
                 case 'j': case 'J':
                     deplacer_entite(grille, &robot, 0, -1);
-                    recuperer_dechets(grille, connu, &dechet_robot, robot);
+                    recuperer_dechets(grille, connu, &nb_dechets, &dechet_robot, robot);
                     deposer_dechets(grille, connu, &nb_collectes, &dechet_robot, robot);
                     break;
                 case 'l': case 'L':
                     deplacer_entite(grille, &robot, 0, 1);
-                    recuperer_dechets(grille, connu, &dechet_robot, robot);
+                    recuperer_dechets(grille, connu, &nb_dechets, &dechet_robot, robot);
                     deposer_dechets(grille, connu, &nb_collectes, &dechet_robot, robot);
                     break;
                 case 27:
                     continuer = 0;
                     break;
             }
-            debug_afficher(grille, connu, drone, robot, nb_collectes, dechet_robot);
+            afficher_jeu(grille, connu, drone, robot,dechet_robot, nb_dechets, nb_collectes);
         }
         
     }
 
 
-
+    restaurer_console();
     return 0;
 }

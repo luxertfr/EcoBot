@@ -1,3 +1,6 @@
+#ifndef SIMULATION_H
+#define SIMULATION_H
+
 #define NB_LIGNES 20
 #define NB_COLONNES 40
 #define MAX_DECHETS 10
@@ -18,18 +21,50 @@ typedef struct {
     int y;
 } Position;
 
-void initialiser_grille(TypeCase grille[NB_LIGNES][NB_COLONNES]);
+void initialiser_grille(
+    TypeCase grille[NB_LIGNES][NB_COLONNES]
+);
 
-void apparaitre_dechets(TypeCase grille[NB_LIGNES][NB_COLONNES], int *nb_dechets);
+void apparaitre_dechets(
+    TypeCase grille[NB_LIGNES][NB_COLONNES], 
+    int *nb_dechets
+);
 
-void apparaitre_centre(TypeCase grille[NB_LIGNES][NB_COLONNES], int *nb_centres);
+void apparaitre_centre(
+    TypeCase grille[NB_LIGNES][NB_COLONNES], 
+    int *nb_centres
+);
 
-void apparaitre_obstacles(TypeCase grille[NB_LIGNES][NB_COLONNES], int *nb_obstacles);
+void apparaitre_obstacles(
+    TypeCase grille[NB_LIGNES][NB_COLONNES], 
+    int *nb_obstacles
+);
 
-void deplacer_entite(TypeCase grille[NB_LIGNES][NB_COLONNES], Position *entite, int dx, int dy);
+void deplacer_entite(
+    TypeCase grille[NB_LIGNES][NB_COLONNES],
+    Position *entite, 
+    int dx, 
+    int dy
+);
 
-void detecter_dechets(TypeCase grille[NB_LIGNES][NB_COLONNES], int connu[NB_LIGNES][NB_COLONNES],Position entite);
+void detecter_dechets(TypeCase grille[NB_LIGNES][NB_COLONNES], 
+    int connu[NB_LIGNES][NB_COLONNES],
+    Position entite
+);
 
-void recuperer_dechets(TypeCase grille[NB_LIGNES][NB_COLONNES], int connu[NB_LIGNES][NB_COLONNES], int *robot_dechets, Position entite);
+void recuperer_dechets(
+    TypeCase grille[NB_LIGNES][NB_COLONNES], 
+    int connu[NB_LIGNES][NB_COLONNES], 
+    int *nb_dechets,
+    int *robot_dechets, 
+    Position entite
+);
 
-void deposer_dechets(TypeCase grille[NB_LIGNES][NB_COLONNES], int connu[NB_LIGNES][NB_COLONNES], int *nb_collectes, int *robot_dechets, Position entite);
+void deposer_dechets(TypeCase grille[NB_LIGNES][NB_COLONNES], 
+    int connu[NB_LIGNES][NB_COLONNES], 
+    int *nb_collectes, 
+    int *robot_dechets, 
+    Position entite
+);
+
+#endif
