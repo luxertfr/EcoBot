@@ -92,7 +92,7 @@ void detecter_dechets(TypeCase grille[NB_LIGNES][NB_COLONNES], int connu[NB_LIGN
 }
 
 void recuperer_dechets(TypeCase grille[NB_LIGNES][NB_COLONNES], int connu[NB_LIGNES][NB_COLONNES], int *nb_dechets, int *robot_dechets, Position entite){
-    if((grille[entite.x][entite.y] == DECHET) && (*robot_dechets < CAPACITE_MAX)){
+    if((grille[entite.x][entite.y] == DECHET) && (*robot_dechets < CAPACITE_MAX) && (connu[entite.x][entite.y] == 1)){
         *nb_dechets -= 1;
         *robot_dechets += 1;
         grille[entite.x][entite.y] = LIBRE;
