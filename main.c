@@ -16,14 +16,18 @@ int main(void)
     int connu[NB_LIGNES][NB_COLONNES] = {0};
 
     Position drone = {5, 5};
-    Position robot= {10, 10};
+    // Position robot= {10, 10};
 
-    int nb_dechets = 0;
-    int nb_centres = 0;
-    int nb_obstacles = 0;
+    Robot robots[MAX_ROBOTS];
+
+    int compteur_dechets = 0;
+    int compteur_centres = 0;
+    int compteur_obstacles = 0;
+
+
     int nb_collectes = 0;
-
-    int dechet_robot = 0;
+    int nb_dechets = 0;
+    int nb_robots = 0;
     
 
     int continuer = 1;
@@ -35,17 +39,19 @@ int main(void)
 
     // Apparition
     for (int k = 0; k < MAX_DECHETS; k++) {
-        apparaitre_dechets(grille, &nb_dechets);
+        apparaitre_elements(grille, DECHET, &compteur_dechets, MAX_DECHETS);
     }
 
-
+    for (int i = 0; i < MAX_ROBOTS; i++) {
+        apparaitre_robots(grille, robots, &nb_robots);
+    }
     
-    for (int p = 0; p < MAX_CENTRES; p++) {
-        apparaitre_centre(grille, &nb_centres);
+    for (int i = 0; i < MAX_CENTRES; i++) {
+        apparaitre_elements(grille, CENTRE, &compteur_centres, MAX_CENTRES);
     }
 
     for (int u = 0; u < MAX_OBSTACLES; u++){
-        apparaitre_obstacles(grille, &nb_obstacles);
+        apparaitre_elements(grille, OBSTACLE, &compteur_obstacles, MAX_OBSTACLES);
     }
 
     while (continuer) {
@@ -71,30 +77,30 @@ int main(void)
                     detecter_dechets(grille, connu, drone);
                     break;
                 case 'i': case 'I':
-                    deplacer_entite(grille, &robot, -1, 0);
-                    recuperer_dechets(grille, connu, &nb_dechets, &dechet_robot, robot);
-                    deposer_dechets(grille, connu, &nb_collectes, &dechet_robot, robot);
+                    deplacer_entite(grille, &robots[0].pos, -1, 0);
+                    recuperer_dechets(grille, connu, &compteur_dechets, &robots[0].nb_dechets, robots[0].pos);
+                    deposer_dechets(grille, connu, &nb_collectes, &robots[0].nb_dechets, robots[0].pos);
                     break;
                 case 'k': case 'K':
-                    deplacer_entite(grille, &robot, 1, 0);
-                    recuperer_dechets(grille, connu, &nb_dechets, &dechet_robot, robot);
-                    deposer_dechets(grille, connu, &nb_collectes, &dechet_robot, robot);
+                    deplacer_entite(grille, &robots[0].pos, 1, 0);
+                    recuperer_dechets(grille, connu, &compteur_dechets, &robots[0].nb_dechets, robots[0].pos);
+                    deposer_dechets(grille, connu, &nb_collectes, &robots[0].nb_dechets, robots[0].pos);
                     break;
                 case 'j': case 'J':
-                    deplacer_entite(grille, &robot, 0, -1);
-                    recuperer_dechets(grille, connu, &nb_dechets, &dechet_robot, robot);
-                    deposer_dechets(grille, connu, &nb_collectes, &dechet_robot, robot);
+                    deplacer_entite(grille, &robots[0].pos, 0, -1);
+                    recuperer_dechets(grille, connu, &compteur_dechets, &robots[0].nb_dechets, robots[0].pos);
+                    deposer_dechets(grille, connu, &nb_collectes, &robots[0].nb_dechets, robots[0].pos);
                     break;
                 case 'l': case 'L':
-                    deplacer_entite(grille, &robot, 0, 1);
-                    recuperer_dechets(grille, connu, &nb_dechets, &dechet_robot, robot);
-                    deposer_dechets(grille, connu, &nb_collectes, &dechet_robot, robot);
+                    deplacer_entite(grille, &robots[0].pos, 0, 1);
+                    recuperer_dechets(grille, connu, &compteur_dechets, &robots[0].nb_dechets, robots[0].pos);
+                    deposer_dechets(grille, connu, &nb_collectes, &robots[0].nb_dechets, robots[0].pos);
                     break;
                 case 27:
                     continuer = 0;
                     break;
             }
-            afficher_jeu(grille, connu, drone, robot,dechet_robot, nb_dechets, nb_collectes);
+            afficher_jeu(grille, connu, drone, robots, nb_robots, nb_dechets, nb_collectes);
         }
         
     }

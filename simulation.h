@@ -3,9 +3,12 @@
 
 #define NB_LIGNES 20
 #define NB_COLONNES 40
+
 #define MAX_DECHETS 10
 #define MAX_CENTRES 2
+#define MAX_ROBOTS 3
 #define MAX_OBSTACLES 10
+
 #define CAPACITE_MAX 3
 
 
@@ -21,23 +24,26 @@ typedef struct {
     int y;
 } Position;
 
+typedef struct {
+    Position pos;
+    int nb_dechets;
+} Robot;
+
 void initialiser_grille(
     TypeCase grille[NB_LIGNES][NB_COLONNES]
 );
 
-void apparaitre_dechets(
+void apparaitre_elements(
     TypeCase grille[NB_LIGNES][NB_COLONNES], 
-    int *nb_dechets
+    TypeCase type, 
+    int *compteur, 
+    int max
 );
 
-void apparaitre_centre(
+void apparaitre_robots(
     TypeCase grille[NB_LIGNES][NB_COLONNES], 
-    int *nb_centres
-);
-
-void apparaitre_obstacles(
-    TypeCase grille[NB_LIGNES][NB_COLONNES], 
-    int *nb_obstacles
+    Robot robots[], 
+    int *nb_robots
 );
 
 void deplacer_entite(

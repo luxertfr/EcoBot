@@ -15,52 +15,50 @@ void initialiser_grille(TypeCase grille[NB_LIGNES][NB_COLONNES]){
     
 }
 
-void apparaitre_dechets(TypeCase grille[NB_LIGNES][NB_COLONNES], int *nb_dechets){
-    if (*nb_dechets >= MAX_DECHETS){
+void apparaitre_elements(TypeCase grille[NB_LIGNES][NB_COLONNES], TypeCase type, int *compteur, int max){
+    if (*compteur >= max) {
         return;
     }
-
     int x, y;
     do {
         x = rand() % NB_LIGNES;
         y = rand() % NB_COLONNES;
     } while (grille[x][y] != LIBRE);
     
-    grille[x][y] = DECHET;
-    (*nb_dechets)++;
-
+    grille[x][y] = type;
+    (*compteur)++;
 }
 
-void apparaitre_centre(TypeCase grille[NB_LIGNES][NB_COLONNES], int *nb_centres){
-    if (*nb_centres >= MAX_CENTRES){
+void apparaitre_robots(TypeCase grille[NB_LIGNES][NB_COLONNES], Robot robots[], int *nb_robots){
+    if (*nb_robots >= MAX_ROBOTS) {
         return;
     }
-
     int x, y;
+    int case_valide;
+
     do {
+        case_valide = 1;
         x = rand() % NB_LIGNES;
         y = rand() % NB_COLONNES;
-    } while (grille[x][y] != LIBRE);
 
-    grille[x][y] = CENTRE;
-    (*nb_centres)++;
-}
+        if (grille[x][y] != LIBRE) {
+            case_valide = 0;
+        }
 
-void apparaitre_obstacles(TypeCase grille[NB_LIGNES][NB_COLONNES], int *nb_obstacles){
-    if (*nb_obstacles >= MAX_OBSTACLES){
-        return;
-    }
+        for (int i = 0; i < *nb_robots; i++) {
+            if (robots[i].pos.x == x && robots[i].pos.y == y) {
+                case_valide = 0;
+            }
+        }
+    } while (!case_valide);
+    robots[*nb_robots].pos.x = x;
+    robots[*nb_robots].pos.y = y;
+    robots[*nb_robots].nb_dechets = 0;
 
-    int x, y;
-    do {
-        x = rand() % NB_LIGNES;
-        y = rand() % NB_COLONNES;
-    } while (grille[x][y] != LIBRE);
-
-    grille[x][y] = OBSTACLE;
-    (*nb_obstacles)++;
+    (*nb_robots)++;
 
 }
+
 
 void deplacer_entite(TypeCase grille[NB_LIGNES][NB_COLONNES], Position *entite, int dx, int dy) {
     int nx = entite->x + dx;
@@ -105,10 +103,4 @@ void deposer_dechets(TypeCase grille[NB_LIGNES][NB_COLONNES], int connu[NB_LIGNE
         *nb_collectes += *robot_dechets;
         *robot_dechets = 0;
     }
-}
-
-void deplacer_robot_auto(TypeCase grille[NB_LIGNES][NB_COLONNES],int connu[NB_LIGNES][NB_COLONNES], Position *robot, int mode) {
-
-    
-
 }
