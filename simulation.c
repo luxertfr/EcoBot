@@ -104,3 +104,77 @@ void deposer_dechets(TypeCase grille[NB_LIGNES][NB_COLONNES], int connu[NB_LIGNE
         *robot_dechets = 0;
     }
 }
+
+void deplacer_robot_auto(TypeCase grille[NB_LIGNES][NB_COLONNES], int connu[NB_LIGNES][NB_COLONNES], Robot *robot){
+    int mode = 0;
+    if (robot->nb_dechets == CAPACITE_MAX) {
+        mode = 1;
+    }
+
+    Position file[NB_LIGNES * NB_COLONNES];
+    int debut = 0; int fin = 0;
+    
+    int visite[NB_LIGNES][NB_COLONNES] = {0};
+    Position parent[NB_LIGNES][NB_COLONNES];
+
+    int dx[4] = {-1, 1, 0, 0};
+    int dy[4] = {0, 0, -1, 1};
+
+    
+    file[fin++] = robot->pos;
+    visite[robot->pos.x][robot->pos.y] = 1;
+
+    Position cible = {-1, -1};
+    int trouve = 0;
+    int rentrer_centre = (robot->nb_dechets >= CAPACITE_MAX);
+
+    while (debut < fin) {
+        Position courant = file[debut++];
+
+        if (courant.x != robot->pos.x || courant.y != robot->pos.y) {
+            if (rentrer_centre && grille[courant.x][courant.y] == CENTRE) {
+                cible = courant;
+                trouve = 1;
+                break;
+            } else if (!rentrer_centre && connu[courant.x][courant.y] == 1) {
+                cible = courant;
+                trouve = 1;
+                break;
+            }
+        }
+
+        for (int i = 0; i < 4; i++) {
+            int nx = courant.x + dx[i];
+            int ny = courant.y + dy[i];
+
+            if (nx >= 0 && nx < NB_LIGNES && ny >= 0 && ny < NB_COLONNES && !visite[nx][ny]) {
+                if (grille[nx][ny] != OBSTACLE) {
+                    visite[nx][ny] = 1;
+                    parent[nx][ny] = courant;
+                    file[fin++] = (Position){nx, ny};
+                }
+            }
+        }
+    }
+
+    if (trouve) {
+        Position etape = cible;
+        while (parent[etape.x][etape.y].x != robot->pos.x || parent[etape.x][etape.y].y != robot->pos.y) {
+            etape = parent[etape.x][etape.y];
+        }
+        deplacer_entite(grille, &robot->pos, etape.x - robot->pos.x, etape.y - robot->pos.y);
+    } 
+    else {
+        int dir = rand() % 4;
+        for (int i = 0; i < 4; i++) {
+            int d = (dir + i) % 4;
+            int nx = robot->pos.x + dx[i];
+            int ny = robot->pos.y + dy[i];
+            if (nx >= 0 && nx < NB_LIGNES && ny >= 0 && ny < NB_COLONNES && grille[nx][ny] != OBSTACLE) {
+                deplacer_entite(grille, &robot->pos, dx[d], dy[d]);
+                break;
+            }
+        }
+    }
+}
+

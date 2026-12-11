@@ -31,6 +31,7 @@ int main(void)
     
 
     int continuer = 1;
+    int mode;
     char touche;
 
     // Initialisation
@@ -77,25 +78,44 @@ int main(void)
                     detecter_dechets(grille, connu, drone);
                     break;
                 case 'i': case 'I':
-                    deplacer_entite(grille, &robots[0].pos, -1, 0);
-                    recuperer_dechets(grille, connu, &compteur_dechets, &robots[0].nb_dechets, robots[0].pos);
-                    deposer_dechets(grille, connu, &nb_collectes, &robots[0].nb_dechets, robots[0].pos);
+                    if (mode == 0){
+                        deplacer_entite(grille, &robots[0].pos, -1, 0);
+                        recuperer_dechets(grille, connu, &compteur_dechets, &robots[0].nb_dechets, robots[0].pos);
+                        deposer_dechets(grille, connu, &nb_collectes, &robots[0].nb_dechets, robots[0].pos);
+                    }
                     break;
+                    
                 case 'k': case 'K':
-                    deplacer_entite(grille, &robots[0].pos, 1, 0);
-                    recuperer_dechets(grille, connu, &compteur_dechets, &robots[0].nb_dechets, robots[0].pos);
-                    deposer_dechets(grille, connu, &nb_collectes, &robots[0].nb_dechets, robots[0].pos);
+                    if (mode == 0){
+                        deplacer_entite(grille, &robots[0].pos, 1, 0);
+                        recuperer_dechets(grille, connu, &compteur_dechets, &robots[0].nb_dechets, robots[0].pos);
+                        deposer_dechets(grille, connu, &nb_collectes, &robots[0].nb_dechets, robots[0].pos);
+                    }
                     break;
                 case 'j': case 'J':
-                    deplacer_entite(grille, &robots[0].pos, 0, -1);
-                    recuperer_dechets(grille, connu, &compteur_dechets, &robots[0].nb_dechets, robots[0].pos);
-                    deposer_dechets(grille, connu, &nb_collectes, &robots[0].nb_dechets, robots[0].pos);
+                    if (mode == 0) {
+                        deplacer_entite(grille, &robots[0].pos, 0, -1);
+                        recuperer_dechets(grille, connu, &compteur_dechets, &robots[0].nb_dechets, robots[0].pos);
+                        deposer_dechets(grille, connu, &nb_collectes, &robots[0].nb_dechets, robots[0].pos);
+                    }
                     break;
                 case 'l': case 'L':
-                    deplacer_entite(grille, &robots[0].pos, 0, 1);
-                    recuperer_dechets(grille, connu, &compteur_dechets, &robots[0].nb_dechets, robots[0].pos);
-                    deposer_dechets(grille, connu, &nb_collectes, &robots[0].nb_dechets, robots[0].pos);
+                    if (mode == 0) {
+                        deplacer_entite(grille, &robots[0].pos, 0, 1);
+                        recuperer_dechets(grille, connu, &compteur_dechets, &robots[0].nb_dechets, robots[0].pos);
+                        deposer_dechets(grille, connu, &nb_collectes, &robots[0].nb_dechets, robots[0].pos);
+                    }
                     break;
+                case 9:
+                    if (mode == 1){
+                        mode = 0;
+                    } else {
+                        mode = 1;
+                        for (int i = 0; i < MAX_ROBOTS; i++)
+                            deplacer_robot_auto(grille, connu, &robots[i]);
+                    }
+                    break;
+
                 case 27:
                     continuer = 0;
                     break;
