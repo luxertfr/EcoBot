@@ -74,9 +74,12 @@ void deposer_dechets(TypeCase grille[NB_LIGNES][NB_COLONNES],
 );
 
 void deplacer_robot_auto(
-    TypeCase grille[NB_LIGNES][NB_COLONNES],
-    int connu[NB_LIGNES][NB_COLONNES],
-    Robot *robot
+    TypeCase grille[NB_LIGNES][NB_COLONNES], 
+    int connu[NB_LIGNES][NB_COLONNES], 
+    Robot *robot, 
+    int *compteur_dechets, 
+    int *nb_collectes
 );
+
 
 #endif

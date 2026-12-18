@@ -12,8 +12,8 @@ void init_console(void){
     GetConsoleMode(hOut, &dwMode);
     SetConsoleMode(hOut, dwMode | ENABLE_VIRTUAL_TERMINAL_PROCESSING);
 
-    printf("\033[?25l"); 
-    printf("\033[2J");   
+    printf("\033[?25l");
+    printf("\033[2J");
 }
 
 void restaurer_console(void){
@@ -65,6 +65,8 @@ void afficher_jeu(TypeCase grille[NB_LIGNES][NB_COLONNES], int connu[NB_LIGNES][
             case 3:  printf("  Dechets sur carte : \033[1m%2d\033[0m / %d   ", compteur_dechets, MAX_DECHETS); break;
             case 4:  printf("  Dechets recycles  : \033[1;32m%2d\033[0m       ", nb_collectes); break;
             case 5:  printf("  Stockage Robot 1    : \033[1;36m%d / %d\033[0m    ", robots[0].nb_dechets, CAPACITE_MAX); break;
+            case 6:  printf("  Stockage Robot 2    : \033[1;36m%d / %d\033[0m    ", robots[1].nb_dechets, CAPACITE_MAX); break;
+            case 7:  printf("  Stockage Robot 3    : \033[1;36m%d / %d\033[0m    ", robots[2].nb_dechets, CAPACITE_MAX); break;
             case 8:  printf("  \033[1;33m[ LEGENDE ]\033[0m"); break;
             case 10: printf("  \033[46;30mDR\033[0m Drone   \033[43;30mRO\033[0m Robot"); break;
             case 11: printf("  \033[41;97m!!\033[0m Detecte \033[100;37m? \033[0m Inconnu"); break;
