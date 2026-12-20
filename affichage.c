@@ -73,7 +73,7 @@ void afficher_jeu(TypeCase grille[NB_LIGNES][NB_COLONNES], int connu[NB_LIGNES][
             case 12: printf("  \033[44;97mCC\033[0m Centre  \033[42m  \033[0m Obstacle"); break;
             case 15: printf("  \033[1;33m[ COMMANDES ]\033[0m"); break;
             case 17: printf("  Drone   : Z Q S D"); break;
-            case 18: printf("  Robot(manuel)   : I J K L,    mode(auto) : A"); break;
+            case 18: printf("  Robot(manuel)   : I J K L,    mode(auto) : TAB"); break;
             case 19: printf("  Quitter : ECHAP"); break;
         }
         printf("\n");
